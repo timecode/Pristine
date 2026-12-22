@@ -28,6 +28,8 @@
 	<true/>
 	<key>AlternateMouseScroll</key>
 	<true/>
+	<key>Bidi</key>
+	<false/>
 	<key>BootstrapDaemon</key>
 	<false/>
 	<key>Default Bookmark Guid</key>
@@ -740,6 +742,8 @@
 			<string>8011A58E-22D2-4413-B9BC-E335BD8130F4</string>
 			<key>Horizontal Spacing</key>
 			<real>1</real>
+			<key>Icon</key>
+			<integer>0</integer>
 			<key>Idle Code</key>
 			<integer>0</integer>
 			<key>Jobs to Ignore</key>
@@ -816,7 +820,7 @@
 			<key>Non-ASCII Anti Aliased</key>
 			<true/>
 			<key>Normal Font</key>
-			<string>MesloLGMForPowerline-Regular 12</string>
+			<string>MesloLGMForPowerline-Regular 16</string>
 			<key>Option Key Sends</key>
 			<integer>0</integer>
 			<key>Prompt Before Closing 2</key>
@@ -900,6 +904,8 @@
 			<key>Terminal Type</key>
 			<string>xterm-256color</string>
 			<key>Thin Strokes</key>
+			<integer>3</integer>
+			<key>Title Components</key>
 			<integer>3</integer>
 			<key>Transparency</key>
 			<real>0.0</real>
@@ -986,8 +992,12 @@
 	<true/>
 	<key>ShowFullScreenTabBar</key>
 	<true/>
+	<key>ShowSecureKeyboardEntryIndicator</key>
+	<false/>
 	<key>SoundForEsc</key>
 	<false/>
+	<key>TabViewType</key>
+	<integer>0</integer>
 	<key>UseBorder</key>
 	<true/>
 	<key>VisualIndicatorForEsc</key>
