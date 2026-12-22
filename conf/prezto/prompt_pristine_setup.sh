@@ -43,23 +43,24 @@ prompt_paradox_build_prompt() {
   # prompt_paradox_start_segment black default '%F{blue}# %(?::%F{red}✘)%(!:%F{yellow}⚡ :)%(1j:%F{cyan}⚙ :)'
   prompt_paradox_start_segment black default '%F{blue}#%(?::%F{red} ✘)'
 
-  if [[ -n "${python_info}" ]]; then
+  if (( ${+python_info} )) && [[ -n "${python_info[virtualenv]-}" ]]; then
     prompt_paradox_start_segment blue black ' ${(e)python_info[virtualenv]}'
   fi
 
-  if [[ "${USER}" != "${DEFAULT_USER}" ]] ||
-      [[ -n "${SSH_CLIENT}" ]] ||
-      [[ -n "${SSH_TTY}" ]]; then
-    local shell_identifier="${USER}"
-    if [[ -n "${PROMPT_MACHINE_SHORTNAME}" ]]; then
+  if [[ "${USER-}" != "${DEFAULT_USER-}" ]] ||
+      [[ -n "${SSH_CLIENT-}" ]] ||
+      [[ -n "${SSH_TTY-}" ]]; then
+    local shell_identifier="${USER-}"
+    if [[ -n "${PROMPT_MACHINE_SHORTNAME-}" ]]; then
       shell_identifier="${PROMPT_MACHINE_SHORTNAME}"
     fi
     prompt_paradox_start_segment red black " ${shell_identifier}"
   fi
 
-  prompt_paradox_start_segment cyan black ' $_prompt_paradox_pwd'
+  prompt_paradox_start_segment cyan black ' ${_prompt_paradox_pwd-}'
 
-  if [[ -n "${git_info}" ]]; then
+  if (( ${+git_info} )) &&
+   [[ -n "${git_info[ref]-}${git_info[status]-}" ]]; then
     prompt_paradox_start_segment yellow black '${(e)git_info[ref]}${(e)git_info[status]}'
   fi
 
