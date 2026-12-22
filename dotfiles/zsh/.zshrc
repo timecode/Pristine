@@ -444,6 +444,3 @@ export PATH="${HOME}/.antigravity-ide/antigravity-ide/bin:$PATH"
 
 echo "Login and run command complete (.zshrc) as user: ${USER}"
 echo
-
-# Added by Antigravity IDE
-export PATH="/Users/rob/.antigravity-ide/antigravity-ide/bin:$PATH"
