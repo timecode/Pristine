@@ -5,6 +5,8 @@
 #
 echo "Loading .zshrc"
 
+unsetopt NO_UNSET
+
 ######################################################################
 # brew
 unset BREW_DIR
@@ -439,8 +441,10 @@ if [ -n "$SSH_CONNECTION" ]; then
   echo
 fi
 
-# Added by Antigravity IDE
-export PATH="${HOME}/.antigravity-ide/antigravity-ide/bin:$PATH"
+setopt NO_UNSET
+# ^ To turn it off, use
+# unsetopt NO_UNSET
+# or, set +u
 
 echo "Login and run command complete (.zshrc) as user: ${USER}"
 echo

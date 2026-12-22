@@ -32,12 +32,21 @@ fi
 #####################################
 echo "... adding custom prompt ..."
 
-cp \
+PROMPT_SETUP_FILE="${ZDOTDIR:-$HOME}/.zprezto/modules/prompt/functions/prompt_pristine_setup"
+
+# symlink custom file...
+rm -f "${PROMPT_SETUP_FILE}"
+ln -sf \
   "${SCRIPTS_PATH}/conf/prezto/prompt_pristine_setup.sh" \
-  "${ZDOTDIR:-$HOME}/.zprezto/modules/prompt/functions/prompt_pristine_setup"
-if [ $? -ne 0 ]; then
-  echo "... continuing ..."
-fi
+  "${PROMPT_SETUP_FILE}"
+
+# or, make a copy / ask first...
+# cp \
+#   "${SCRIPTS_PATH}/conf/prezto/prompt_pristine_setup.sh" \
+#   "${PROMPT_SETUP_FILE}"
+# if [ $? -ne 0 ]; then
+#   echo "... continuing ..."
+# fi
 
 #####################################
 echo "... modifying .zpretzorc ..."

@@ -116,6 +116,12 @@ prompt_paradox_setup() {
   unsetopt XTRACE KSH_ARRAYS
   prompt_opts=(cr percent sp subst)
 
+  completing_format="%B%F{red}...%f%b"
+  keymap_primary_format="%B%F{blue}$%f%b"
+  keymap_primary_overwrite_format="%F{red}♺%f"
+  keymap_primary_alternate_format="%B%F{red}❮%f%b"
+  time_format="%F{blue}[%F{green}%D{%H:%M:%S}%F{blue}]%f"
+
   # Load required functions.
   autoload -Uz add-zsh-hook
 
@@ -127,10 +133,10 @@ prompt_paradox_setup() {
   zstyle ':prezto:module:prompt'                                managed 'yes'
 
   # Set editor-info parameters.
-  zstyle ':prezto:module:editor:info:completing'                format '%B%F{red}...%f%b'
-  zstyle ':prezto:module:editor:info:keymap:primary'            format '%B%F{blue}$%f%b'
-  zstyle ':prezto:module:editor:info:keymap:primary:overwrite'  format '%F{red}♺%f'
-  zstyle ':prezto:module:editor:info:keymap:alternate'          format '%B%F{red}❮%f%b'
+  zstyle ':prezto:module:editor:info:completing'                format "${completing_format}"
+  zstyle ':prezto:module:editor:info:keymap:primary'            format "${keymap_primary_format}"
+  zstyle ':prezto:module:editor:info:keymap:primary:overwrite'  format "${keymap_primary_overwrite_format}"
+  zstyle ':prezto:module:editor:info:keymap:alternate'          format "${keymap_primary_alternate_format}"
 
   # Set git-info parameters.
   zstyle ':prezto:module:git:info'                              verbose 'yes'
@@ -156,10 +162,20 @@ prompt_paradox_setup() {
   zstyle ':prezto:module:python:info:virtualenv'                format '%v'
 
   # Define prompts.
-  PROMPT='%F{blue}[%F{green}%D{%H:%M:%S}%F{blue}]%f ${(e)$(prompt_paradox_build_prompt)}
-${editor_info[keymap]} '
   RPROMPT=''
   SPROMPT='zsh: correct %F{red}%R%f to %F{green}%r%f [nyae]? '
+
+  # fix for having `setopt NO_UNSET` in effect in shell
+  typeset -gA editor_info
+  if zstyle -s ':prezto:module:editor:info:keymap:primary' format 'REPLY'; then
+    editor_info[keymap]="$REPLY"
+  else
+    # default, if editor_info not (yet) set
+    editor_info[keymap]="${keymap_primary_format}"
+  fi
+  PROMPT='${time_format} ${(e)$(prompt_paradox_build_prompt)}
+${editor_info[keymap]} '
+  unset REPLY
 }
 
 prompt_paradox_setup "$@"
